@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { getSettings } from "@/lib/settings";
 
-export const metadata: Metadata = {
-  title: "تبارك - نظام الحسابات المتكامل",
-  description:
-    "نظام حسابات متكامل للمحلات والشركات - إدارة المبيعات والمشتريات والمخزون والعملاء والمحاسبة والصيانة",
-  icons: { icon: "/app.png" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSettings();
+  return {
+    title: `${settings.siteName} - ${settings.heroSubtitle}`,
+    description: settings.heroDescription,
+    icons: { icon: settings.faviconUrl },
+  };
+}
 
 export default function RootLayout({
   children,
